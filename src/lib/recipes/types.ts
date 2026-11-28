@@ -14,6 +14,11 @@ export interface Recipe {
 	kind?: string;
 	/** Easy weekly dish: the meal planner and combos only use recipes with this set. */
 	weekly?: boolean;
+	/** Follows the plate method (half veg, a quarter carbs, a quarter protein). Fat is checked by isPlate. */
+	plate?: boolean;
+	/** A main that covers only part of the plate, e.g. a risotto is ['Carb', 'Side']. Picking it asks for the
+	 *  missing part (Protein, Side or Carb) from the recipe book, and the pair is planned as one meal. */
+	fills?: string[];
 	meal: string[];
 	by: string;
 	/** The cook's own note on where the recipe came from, in their words. */

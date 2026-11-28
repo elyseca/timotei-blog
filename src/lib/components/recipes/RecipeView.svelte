@@ -1,14 +1,23 @@
 <script lang="ts">
-	import { S, byId, allRecipes } from '$lib/recipes/store.svelte';
+	import { S, ui, byId, allRecipes } from '$lib/recipes/store.svelte';
 	import { t } from '$lib/i18n.svelte';
 	import { localize, tTitle } from '$lib/recipes/localize';
 	import { MEALS } from '$lib/recipes/data';
-	import { lineText, similar, diet, DIETS, swapRecipe } from '$lib/recipes/engine';
+	import {
+		lineText,
+		similar,
+		diet,
+		DIETS,
+		swapRecipe,
+		isPlate,
+		missingRoles
+	} from '$lib/recipes/engine';
 	import { togglePlan } from '$lib/recipes/plan';
 	import EffortBadge from './EffortBadge.svelte';
 	import type { Recipe } from '$lib/recipes/types';
 	import PhotoForm from './PhotoForm.svelte';
 	import DietPill from './DietPill.svelte';
+	import PlateBadge from './PlateBadge.svelte';
 
 	import { tIng } from '$lib/recipes/words';
 	import PrefsBar from '$lib/components/PrefsBar.svelte';
@@ -110,6 +119,7 @@
 					</div>
 				{/if}
 				<div class="flex flex-wrap gap-2">
+					{#if isPlate(r)}<PlateBadge link />{/if}
 					{#each tags as tg (tg)}<span class="brutal-tag">{t(tg)}</span>{/each}
 				</div>
 			</div>
@@ -137,17 +147,30 @@
 				</blockquote>
 			{/if}
 			<div class="rise-in mt-4 flex flex-wrap gap-3 md:mt-6" style="--delay: 280ms">
-				<button
-					type="button"
-					class="brutal-btn {inPlan ? 'bg-white' : ''}"
-					onclick={() => togglePlan(id)}
-				>
-					{inPlan
-						? t('✓ In meal plan')
-						: planSibling
-							? t('Swap in for the other version')
-							: t('+ Add to meal plan')}
-				</button>
+				{#if missingRoles(r).length}
+					<button type="button" class="brutal-btn" onclick={() => (ui.comboFrom = r.id)}>
+						{missingRoles(r).join() === 'Protein'
+							? t('+ Add a protein and plan it')
+							: t('+ Build a meal and plan it')}
+					</button>
+					<p class="basis-full text-sm text-ink/75">
+						{t(
+							'On its own this is not a full plate, so pick what it is missing from the recipe book to go with it.'
+						)}
+					</p>
+				{:else}
+					<button
+						type="button"
+						class="brutal-btn {inPlan ? 'bg-white' : ''}"
+						onclick={() => togglePlan(id)}
+					>
+						{inPlan
+							? t('✓ In meal plan')
+							: planSibling
+								? t('Swap in for the other version')
+								: t('+ Add to meal plan')}
+					</button>
+				{/if}
 			</div>
 		</div>
 	</section>

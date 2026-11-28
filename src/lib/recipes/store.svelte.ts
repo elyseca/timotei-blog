@@ -63,6 +63,7 @@ export const ui = $state({
 		by: '',
 		equip: '',
 		freezer: false,
+		plate: false,
 		garlic: false,
 		// Effort levels (1 to 5) to show; none picked shows everything.
 		effort: [] as number[]

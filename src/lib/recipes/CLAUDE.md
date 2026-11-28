@@ -16,7 +16,7 @@ Never run planner or diet logic on a localized recipe.
 
 ```ts
 { id: 'kebab-id', mins: { active: 30, total: 130 }, title: 'Title', section: 'Easy Weekly Meals',
-  kind: 'Main', weekly: true, meal: ['everyday'], servings: 8, equip: ['Stovetop'], freezer: false, veg: true,
+  kind: 'Main', weekly: true, plate: true, meal: ['everyday'], servings: 8, equip: ['Stovetop'], freezer: false, veg: true,
   by: 'Santi', story: 'Their own words (optional)', blurb: 'One line.',
   photos: [{ src: '/recipe-photos/<id>-1.jpg', kind: 'dish', by: 'Santi' }],   // optional
   family: 'shared-key', variant: 'Short name',                                 // only for versions of one dish
@@ -26,6 +26,12 @@ Never run planner or diet logic on a localized recipe.
 - `kind` → `section`: Main→Easy Weekly Meals, Protein→Protein, Side→Veggies, Carb→Carbs, Breakfast→Breakfast, Treat→Sweet Treats.
   `weekly: true` puts a recipe in the planner's pools: everyday Mains, and the Protein/Side/Carb combo pools. Set it for any
   easy everyday main, protein, side or carb; leave it off for special-occasion dishes, breakfasts and treats. Desserts: `meal: ['dessert']`, `kind: 'Treat'`.
+- `plate: true` on a weekly main that follows the plate method (about ½ veg, ¼ carb, ¼ protein in the dish itself).
+  `isPlate(r)` (engine.ts) also requires under 2 tbsp added oil/butter per serving; 3-part combos count automatically.
+  Everyday plans only use `isPlate` meals, so a new weekly main without `plate` never shows up in a suggested plan.
+- `fills: ['Carb', 'Side']` on a weekly main that is only part of a plate (e.g. risotto). Its card/page asks for the
+  missing part (ComboDialog), and `comboList` pairs it with every option for that part, so plans can use it as a combo.
+  Odd pairings go in `pairOk` (risotto: no wings or meatballs).
 - `dept` is one of produce, meat, dairy, bakery, pantry, dry, spice, oil, frozen, other. Units: tsp, tbsp, cup, oz, lb, g, ml, 'can (14.5 oz)', clove, bunch, pinch.
 - Same recipe family: shared `family`, each gets a `variant`; a plan never contains two versions; the list shows one card.
 - Ingredient names singular and lowercase (the site pluralizes). Fix typos and format only; keep the cook's wording.

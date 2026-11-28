@@ -45,6 +45,13 @@ export const browse: Record<string, string> = {
 	'{n} versions': '{n} versiones',
 	Freezes: 'Se congela',
 	'+ Build': '+ Armar',
+	'+ Add protein': '+ Proteína',
+	'Add what it is missing, so it makes a full plate.':
+		'Agrégale lo que le falta para que sea un plato completo.',
+	'+ Add a protein and plan it': '+ Agregar una proteína y planearlo',
+	'+ Build a meal and plan it': '+ Armar una comida y planearla',
+	'On its own this is not a full plate, so pick what it is missing from the recipe book to go with it.':
+		'Solo, esto no es un plato completo, así que elige del libro de recetas lo que le falta para acompañarlo.',
 	'+ Plan': '+ Plan',
 	'✓ In plan': '✓ En el plan',
 
@@ -115,5 +122,14 @@ export const browse: Record<string, string> = {
 	'Double boiler': 'Baño maría',
 	'Mortar and Pestle': 'Mortero',
 	'Mortar and Pestle (optional)': 'Mortero (opcional)',
-	'Instant Pot': 'Instant Pot'
+	'Instant Pot': 'Instant Pot',
+	// Plate method
+	'Plate method': 'Método del plato',
+	'Follows the plate method: half vegetables, a quarter carbs, a quarter protein':
+		'Sigue el método del plato: la mitad verduras, un cuarto carbohidratos, un cuarto proteína',
+	'Every meal in these plans follows the plate method.':
+		'Todas las comidas de estos planes siguen el método del plato.',
+	'How it works': 'Cómo funciona',
+	'Meals that fit are marked Plate method in the recipe book, and the meal planner only builds everyday plans from them.':
+		'Las comidas que cumplen están marcadas como Método del plato en el libro de recetas, y el Plan de comidas solo arma los planes de diario con ellas.'
 };

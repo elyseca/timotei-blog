@@ -16,6 +16,7 @@
 	import EffortBadge from './EffortBadge.svelte';
 	import DietPill from './DietPill.svelte';
 	import Legend from './Legend.svelte';
+	import PlateSVG from './PlateSVG.svelte';
 
 	const MEATS = [
 		{ key: 'Chicken', label: 'No chicken' },
@@ -217,6 +218,17 @@
 <section class="mx-auto max-w-6xl px-5 py-6 md:px-8">
 	<div class="mb-4"><Legend /></div>
 	<h2 class="font-display text-3xl font-black">{t('Pick a plan')}</h2>
+	{#if S.filters.occasion !== 'special'}
+		<p class="mt-2 flex items-center gap-2 text-sm text-ink/75">
+			<span aria-hidden="true" class="inline-flex shrink-0"><PlateSVG size={18} /></span>
+			<span>
+				{t('Every meal in these plans follows the plate method.')}
+				<a href="/recipes/approach" class="underline decoration-2 underline-offset-4"
+					>{t('How it works')}</a
+				>
+			</span>
+		</p>
+	{/if}
 	{#if plans.length}
 		{#if short}
 			<p class="mt-3 font-mono text-xs font-bold text-ink/70 uppercase">

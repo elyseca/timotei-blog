@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ui, allRecipes } from '$lib/recipes/store.svelte';
-	import { comboParts, pairOk, pairFit } from '$lib/recipes/engine';
+	import { comboParts, pairOk, pairFit, rolesOf } from '$lib/recipes/engine';
 	import { addCombo } from '$lib/recipes/plan';
 	import type { Recipe } from '$lib/recipes/types';
 	import { t } from '$lib/i18n.svelte';
@@ -18,8 +18,10 @@
 	const all = $derived(allRecipes());
 	const parts = $derived(comboParts(all) as Record<Role, Recipe[]>);
 	const anchor = $derived(all.find((r) => r.id === ui.comboFrom));
-	// The two roles the visitor still has to choose.
-	const others = $derived(ROLES.filter((r) => r.kind !== anchor?.kind));
+	// The roles the starting item doesn't cover yet: two for a protein, veggie or carb; what a part-plate
+	// main (a risotto) lacks.
+	const covers = $derived(rolesOf(anchor));
+	const others = $derived(ROLES.filter((r) => !covers.includes(r.kind)));
 
 	let picks = $state<Record<string, string>>({});
 	const pickOf = (role: Role) => all.find((r) => r.id === picks[role]);
@@ -34,7 +36,14 @@
 
 	// Start from the best-fitting pair, so adding is one click.
 	function best() {
-		if (!anchor || others.length < 2) return {};
+		if (!anchor || !others.length) return {};
+		if (others.length === 1) {
+			const [a] = others;
+			const top = parts[a.key]
+				.filter((x) => pairOk([anchor, x]))
+				.sort((x, y) => pairFit([anchor, y]) - pairFit([anchor, x]))[0];
+			return { [a.key]: top?.id ?? '' };
+		}
 		const [a, b] = others;
 		let top = { score: -Infinity, a: '', b: '' };
 		for (const x of parts[a.key])
@@ -67,9 +76,11 @@
 	const ready = $derived(!!anchor && others.every((o) => picks[o.key]));
 	function add() {
 		if (!anchor) return;
-		const ordered = ROLES.map((r) => (r.kind === anchor.kind ? anchor.id : picks[r.key])).filter(
-			Boolean
-		);
+		// A part-plate main leads its combo ("Mushroom Risotto + Salmon"); otherwise protein, veg, carb.
+		const ordered =
+			anchor.kind === 'Main'
+				? [anchor.id, ...others.map((o) => picks[o.key])]
+				: ROLES.map((r) => (r.kind === anchor.kind ? anchor.id : picks[r.key])).filter(Boolean);
 		addCombo(ordered);
 		ui.comboFrom = '';
 	}
@@ -85,9 +96,16 @@
 		<div class="flex flex-col gap-5 p-6">
 			<div>
 				<p class="font-mono text-xs font-bold tracking-wide uppercase">
-					{t(ROLES.find((r) => r.kind === anchor.kind)?.label ?? '')}
+					{ROLES.filter((r) => covers.includes(r.kind))
+						.map((r) => t(r.label))
+						.join(' + ')}
 				</p>
 				<h2 class="font-display text-2xl font-black">{tTitle(anchor)}</h2>
+				{#if anchor.kind === 'Main'}
+					<p class="mt-1 text-sm text-ink/75">
+						{t('Add what it is missing, so it makes a full plate.')}
+					</p>
+				{/if}
 			</div>
 
 			{#each others as role (role.key)}

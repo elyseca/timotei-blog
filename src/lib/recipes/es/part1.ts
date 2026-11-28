@@ -69,7 +69,7 @@ export const part1: Record<string, RecipeEs> = {
 	},
 	'salsa-verde-soup': {
 		title: 'Sopa de pollo con salsa verde',
-		blurb: 'Pollo deshebrado, salsa verde y chiles verdes.',
+		blurb: 'Pollo deshebrado, salsa verde y chiles verdes, con totopos a un lado.',
 		ing: [
 			{ name: 'pollo cocido deshebrado' },
 			{ name: 'salsa verde' },
@@ -79,12 +79,14 @@ export const part1: Record<string, RecipeEs> = {
 			{ name: 'chile en polvo' },
 			{ name: 'col rizada congelada' },
 			{ name: 'cilantro', note: 'picado, congelado o fresco' },
-			{ name: 'sal' }
+			{ name: 'sal' },
+			{ name: 'totopos', note: 'para servir' }
 		],
 		steps: [
 			'Pon todos los ingredientes en la Instant Pot.',
 			'Cocina a presión en High por 5 minutos.',
-			'Libera la presión de golpe y mezcla.'
+			'Libera la presión de golpe y mezcla.',
+			'Sirve con totopos a un lado, o desmenuza un puñado en cada tazón.'
 		],
 		notes: []
 	},

@@ -111,6 +111,22 @@ export function fatTbsp(r) {
 	return t / (r.servings || 1);
 }
 
+/* ---- the plate method (see /recipes/approach) ----
+ * Half vegetables, a quarter carbs, a quarter protein, under 2 tbsp of added fat a serving.
+ * Proportions can't be read from an ingredient list, so a recipe says it fits with `plate: true`;
+ * a full protein + veg + carb combo fits by how it is built. The fat limit is always checked. */
+export const PLATE_FAT = 2;
+export const ROLE_KINDS = ['Protein', 'Side', 'Carb'];
+/** The parts of the plate a recipe covers: a protein, veggie or carb is one; a `fills` main says which. */
+export const rolesOf = (r) => r?.fills ?? (ROLE_KINDS.includes(r?.kind) ? [r.kind] : []);
+/** The parts a main still needs before it is a full plate (empty for a complete meal). */
+export const missingRoles = (r) => (r?.fills ? ROLE_KINDS.filter((k) => !r.fills.includes(k)) : []);
+export function isPlate(r) {
+	if (!r) return false;
+	const built = !!r.plate || (!!r.parts && ROLE_KINDS.every((k) => rolesOf(r).includes(k)));
+	return built && fatTbsp(r) < PLATE_FAT;
+}
+
 export function hasGarlic(r) {
 	return (
 		r.ing.some((x) => /garlic/i.test(x.name)) ||
@@ -576,6 +592,7 @@ export function makeCombo(all, ids) {
 		by: '',
 		servings: 1,
 		parts: ids,
+		fills: [...new Set(rs.flatMap(rolesOf))],
 		// The parts cook side by side: work adds up, but the clock runs once.
 		mins: rs.every((r) => r.mins)
 			? {
@@ -618,6 +635,13 @@ export function pairOk(parts) {
 	const protein = by('Protein'),
 		veg = by('Side'),
 		carb = by('Carb');
+	// Risotto wants a plain roast or fish on the side, not finger food.
+	if (
+		parts.some((r) => r?.id === 'risotto-funghi') &&
+		protein &&
+		['wings', 'meatballs'].includes(protein.id)
+	)
+		return false;
 	if (!carb) return true;
 	if (carb.id === 'sushi-rice' && protein && proteinOf(protein) !== 'Fish') return false;
 	if (isSalad(veg) && !['quinoa', 'pearled-couscous'].includes(carb.id)) return false;
@@ -649,6 +673,12 @@ export function pairFit(parts) {
 	if (protein && protein.id === 'meatballs' && veg && veg.id === 'cucumber-salad') f += 1.5;
 	if (protein && protein.id === 'chicken-thighs' && carb && carb.id === 'roasted-potatoes') f += 1;
 	if (protein && protein.id === 'lentils' && carb && /rice/.test(carb.id)) f += 0.5;
+	if (
+		parts.some((r) => r?.id === 'risotto-funghi') &&
+		protein &&
+		['chicken-thighs', 'salmon'].includes(protein.id)
+	)
+		f += 1;
 	return f;
 }
 
@@ -664,6 +694,23 @@ export function comboList(all) {
 				combo.fit = pairFit([p, v, c]);
 				out.push(combo);
 			}
+	// Mains that cover only part of the plate (a risotto), each with every option for what it lacks.
+	const byRole = { Protein: protein, Side: veg, Carb: carb };
+	for (const m of all.filter((r) => r.kind === 'Main' && r.weekly && missingRoles(r).length)) {
+		let sets = [[m]];
+		for (const k of missingRoles(m))
+			sets = sets.flatMap((set) => byRole[k].map((x) => [...set, x]));
+		for (const set of sets) {
+			if (!pairOk(set)) continue;
+			const combo = makeCombo(
+				all,
+				set.map((r) => r.id)
+			);
+			combo.fit = pairFit(set);
+			combo.partial = true;
+			out.push(combo);
+		}
+	}
 	return out;
 }
 
@@ -674,7 +721,7 @@ export function suggestCombos(all, planned, have, n) {
 	planned.forEach((r) => coreSet(r).forEach((c) => base.add(c)));
 	const ids = new Set(planned.map((r) => r.id));
 	const scored = comboList(all)
-		.filter((r) => !ids.has(r.id))
+		.filter((r) => !r.partial && !ids.has(r.id))
 		.map((r) => {
 			const cores = coreSet(r);
 			const shared = [...cores].filter((c) => base.has(c));
@@ -721,6 +768,8 @@ export function buildPlans(all, n, shuffle, opts) {
 	let pool = planPool(all, opts.occasion)
 		.concat(special ? [] : comboList(all))
 		.filter((r) => !(opts.exclude || []).includes(proteinOf(r)));
+	// Everyday plans always follow the plate method; special-occasion cooking is exempt.
+	if (!special) pool = pool.filter(isPlate);
 	for (const k of ['gf', 'nf', 'df', 'veg'])
 		if (opts[k]) pool = pool.filter((r) => diet(swapRecipe(r, opts))[k]);
 	if (opts.easy) pool = pool.filter((r) => effort(r).tier === 'easy');

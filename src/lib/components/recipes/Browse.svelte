@@ -1,7 +1,15 @@
 <script lang="ts">
 	import { S, ui, allRecipes } from '$lib/recipes/store.svelte';
 	import { SECTIONS } from '$lib/recipes/data';
-	import { diet, DIETS, swapRecipe, effort, effortLevel, EFFORT_SCALE } from '$lib/recipes/engine';
+	import {
+		diet,
+		DIETS,
+		swapRecipe,
+		effort,
+		effortLevel,
+		EFFORT_SCALE,
+		isPlate
+	} from '$lib/recipes/engine';
 	import DietPill from './DietPill.svelte';
 	import type { Recipe } from '$lib/recipes/types';
 	import RecipeCard from './RecipeCard.svelte';
@@ -41,7 +49,8 @@
 			(F.meal ? 1 : 0) +
 			(F.by ? 1 : 0) +
 			(F.equip ? 1 : 0) +
-			(F.freezer ? 1 : 0)
+			(F.freezer ? 1 : 0) +
+			(F.plate ? 1 : 0)
 	);
 	function clearFilters() {
 		for (const x of DIETS) if (on(x.key)) flip(x.key);
@@ -50,6 +59,7 @@
 		F.by = '';
 		F.equip = '';
 		F.freezer = false;
+		F.plate = false;
 	}
 	const flipEffort = (n: number) =>
 		(F.effort = F.effort.includes(n) ? F.effort.filter((x) => x !== n) : [...F.effort, n]);
@@ -61,6 +71,7 @@
 		if (F.by && r.by !== F.by) return false;
 		if (F.equip && !(r.equip ?? []).includes(F.equip)) return false;
 		if (F.freezer && !r.freezer) return false;
+		if (F.plate && !isPlate(r)) return false;
 		const d = diet(swapRecipe(r, S.filters));
 		for (const x of DIETS) if (on(x.key) && !d[x.key as keyof typeof d]) return false;
 		if (F.q) {
@@ -203,6 +214,10 @@
 				<label class="flex items-center gap-2 pb-2 text-sm">
 					<input type="checkbox" class="brutal-check" bind:checked={F.freezer} />
 					{t('Freezer-friendly')}
+				</label>
+				<label class="flex items-center gap-2 pb-2 text-sm">
+					<input type="checkbox" class="brutal-check" bind:checked={F.plate} />
+					{t('Plate method')}
 				</label>
 			</div>
 			{#if activeCount}

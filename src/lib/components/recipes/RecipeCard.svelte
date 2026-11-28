@@ -4,13 +4,16 @@
 	import type { Recipe } from '$lib/recipes/types';
 	import EffortBadge from './EffortBadge.svelte';
 	import DietDot from './DietDot.svelte';
-	import { diet, DIETS, swapRecipe } from '$lib/recipes/engine';
+	import PlateBadge from './PlateBadge.svelte';
+	import { diet, DIETS, swapRecipe, isPlate, missingRoles } from '$lib/recipes/engine';
 	import { t } from '$lib/i18n.svelte';
 	import { localize, tTitle } from '$lib/recipes/localize';
 
 	let { r, versions = 0 }: { r: Recipe; versions?: number } = $props();
 	// Proteins, veggies and carbs are built into a meal; everything else goes straight to the plan.
-	const builds = $derived(['Protein', 'Side', 'Carb'].includes(r.kind ?? ''));
+	// A main that covers only part of the plate (a risotto) asks for what it lacks the same way.
+	const missing = $derived(missingRoles(r) as string[]);
+	const builds = $derived(['Protein', 'Side', 'Carb'].includes(r.kind ?? '') || missing.length > 0);
 	const sr = $derived(swapRecipe(r, S.filters));
 	const dt = $derived(diet(sr));
 	const blurb = $derived(localize(r).blurb);
@@ -44,7 +47,12 @@
 		{#if blurb}<p class="line-clamp-2 flex-1 text-sm text-ink/75 md:line-clamp-3">
 				{blurb}
 			</p>{:else}<span class="flex-1"></span>{/if}
-		{#if r.mins}<EffortBadge {r} />{/if}
+		{#if r.mins || isPlate(r)}
+			<span class="flex flex-wrap items-center gap-x-4 gap-y-1">
+				{#if r.mins}<EffortBadge {r} />{/if}
+				{#if isPlate(r)}<PlateBadge />{/if}
+			</span>
+		{/if}
 	</a>
 	<div
 		class="flex items-center justify-between gap-3 border-t-[2.5px] border-ink bg-cream-2 px-4 py-2"
@@ -61,7 +69,9 @@
 		</span>
 		{#if builds}
 			<button type="button" class="brutal-chip" onclick={() => (ui.comboFrom = r.id)}
-				>{t('+ Build')}</button
+				>{missing.length === 1 && missing[0] === 'Protein'
+					? t('+ Add protein')
+					: t('+ Build')}</button
 			>
 		{:else}
 			<button

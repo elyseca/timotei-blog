@@ -87,6 +87,11 @@
 	<section class="brutal-box reveal bg-white p-4">
 		<h2 class="font-display text-3xl font-black">{t('Lunch and dinner')}</h2>
 		<p class="mt-3 text-ink/85">{t('The other two meals of the day follow the plate above.')}</p>
+		<p class="mt-2 text-ink/85">
+			{t(
+				'Meals that fit are marked Plate method in the recipe book, and the meal planner only builds everyday plans from them.'
+			)}
+		</p>
 		<div class="mt-5 overflow-x-auto">
 			<div
 				class="grid min-w-[30rem] grid-cols-[5rem_repeat(7,minmax(0,1fr))] gap-1.5 text-center font-mono text-xs font-bold uppercase"
