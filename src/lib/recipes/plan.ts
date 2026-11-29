@@ -267,7 +267,9 @@ export function toggleHave(name: string) {
 	else S.filters.have.push(name);
 	S.shuffle = 0;
 }
-export function toggleFilter(key: 'plant' | 'fresh' | 'easy' | 'veg' | 'gf' | 'nf' | 'df') {
+export function toggleFilter(
+	key: 'plate' | 'plant' | 'fresh' | 'easy' | 'veg' | 'gf' | 'nf' | 'df'
+) {
 	S.filters[key] = !S.filters[key];
 	S.shuffle = 0;
 }

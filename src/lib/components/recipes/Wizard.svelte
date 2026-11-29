@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { S, byId, allRecipes } from '$lib/recipes/store.svelte';
-	import { buildPlans, haveOptions, proteinOf, hasSpecial } from '$lib/recipes/engine';
+	import { buildPlans, haveOptions, hasSpecial } from '$lib/recipes/engine';
 	import {
 		choosePlan,
 		toggleExclude,
@@ -33,6 +33,7 @@
 			plant: S.filters.plant,
 			fresh: S.filters.fresh,
 			easy: S.filters.easy,
+			plate: S.filters.plate !== false,
 			veg: S.filters.veg,
 			gf: S.filters.gf,
 			nf: S.filters.nf,
@@ -128,6 +129,14 @@
 				<div>
 					<span class="font-mono text-xs font-bold tracking-wide uppercase">{t('Also')}</span>
 					<div class="mt-1.5 flex flex-wrap gap-2">
+						{#if S.filters.occasion !== 'special'}
+							<button
+								type="button"
+								class="brutal-chip"
+								aria-pressed={S.filters.plate !== false}
+								onclick={() => toggleFilter('plate')}>{t('Plate method only')}</button
+							>
+						{/if}
 						<button
 							type="button"
 							class="brutal-chip"
@@ -218,7 +227,7 @@
 <section class="mx-auto max-w-6xl px-5 py-6 md:px-8">
 	<div class="mb-4"><Legend /></div>
 	<h2 class="font-display text-3xl font-black">{t('Pick a plan')}</h2>
-	{#if S.filters.occasion !== 'special'}
+	{#if S.filters.occasion !== 'special' && S.filters.plate !== false}
 		<p class="mt-2 flex items-center gap-2 text-sm text-ink/75">
 			<span aria-hidden="true" class="inline-flex shrink-0"><PlateSVG size={18} /></span>
 			<span>
@@ -252,9 +261,11 @@
 								>
 									{tTitle(r)}
 								</a>
-								<p class="font-mono text-xs font-bold tracking-wide text-ink/60 uppercase">
-									{t(proteinOf(r))}{r.freezer ? ' · ' + t('freezes well') : ''}
-								</p>
+								{#if r.freezer}
+									<p class="font-mono text-xs font-bold tracking-wide text-ink/60 uppercase">
+										{t('freezes well')}
+									</p>
+								{/if}
 								<div class="mt-1"><EffortBadge {r} /></div>
 							</li>
 						{/each}

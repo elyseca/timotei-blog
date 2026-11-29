@@ -768,8 +768,8 @@ export function buildPlans(all, n, shuffle, opts) {
 	let pool = planPool(all, opts.occasion)
 		.concat(special ? [] : comboList(all))
 		.filter((r) => !(opts.exclude || []).includes(proteinOf(r)));
-	// Everyday plans always follow the plate method; special-occasion cooking is exempt.
-	if (!special) pool = pool.filter(isPlate);
+	// Everyday plans follow the plate method unless that filter is switched off; special occasions are exempt.
+	if (!special && opts.plate !== false) pool = pool.filter(isPlate);
 	for (const k of ['gf', 'nf', 'df', 'veg'])
 		if (opts[k]) pool = pool.filter((r) => diet(swapRecipe(r, opts))[k]);
 	if (opts.easy) pool = pool.filter((r) => effort(r).tier === 'easy');

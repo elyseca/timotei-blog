@@ -8,6 +8,7 @@ export const plan: Record<string, string> = {
 	'Quick & easy': 'Rápido y fácil',
 	'Plant-based': 'Vegetal',
 	'Fresh ingredients only': 'Solo ingredientes frescos',
+	'Plate method only': 'Solo método del plato',
 	'Have on hand': 'Ya tengo',
 	'Search ingredients': 'Buscar ingredientes',
 	'Search ingredients you have': 'Buscar ingredientes que ya tienes',
@@ -168,5 +169,7 @@ export const plan: Record<string, string> = {
 	'← Back to the plan list': '← Volver a la lista del plan',
 	Skip: 'Sin',
 	Also: 'También',
+	'Check off what you already have first: only unchecked items are copied.':
+		'Primero marca lo que ya tienes: solo se copian los artículos sin marcar.',
 	'Show plans': 'Ver planes'
 };

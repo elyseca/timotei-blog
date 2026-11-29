@@ -36,6 +36,8 @@ function fresh() {
 			fresh: false,
 			// Only recipes that are quick and easy to make.
 			easy: false,
+			// Only plate-method meals in everyday plans (on unless switched off).
+			plate: true,
 			// Dietary: only recipes that are gluten-free, nut-free or dairy-free.
 			veg: false,
 			gf: false,

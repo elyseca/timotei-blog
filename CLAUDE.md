@@ -50,5 +50,7 @@ SvelteKit 2 + Svelte 5 runes, Tailwind 4, mdsvex, TypeScript, adapter-static. Pu
 ## Agents (`.claude/agents/`)
 
 `recipe-adder` (new family recipe from a pasted submission, incl. Spanish + photo), `spanish-translator`
-(UI strings and recipe Spanish), `phone-reviewer` (read-only mobile audit), `shipper` (checks, commit, push).
+(UI strings and recipe Spanish), `phone-reviewer` (read-only mobile audit), `shipper` (checks, commit, push), `amazon-cart` (pasted grocery
+list → Amazon Fresh cart in the user's Chrome, never checkout; rules in `.claude/amazon/preferences.md`).
 Delegate these instead of doing them in the main conversation; pass only the pasted text / what changed.
+

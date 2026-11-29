@@ -47,6 +47,7 @@
 	let copyText = $state('');
 	let boxEl = $state<HTMLTextAreaElement | null>(null);
 
+	// Also what gets pasted to Claude's amazon-cart agent (any language or units).
 	function copyList() {
 		const text = groceryText(items, visible, deptLabel);
 		const fallback = () => {
@@ -70,6 +71,9 @@
 	<div class="flex flex-wrap items-center justify-end gap-3">
 		<button type="button" class="brutal-btn" onclick={copyList}>{t('Copy list')}</button>
 	</div>
+	<p class="mt-2 text-right text-xs text-ink/60">
+		{t('Check off what you already have first: only unchecked items are copied.')}
+	</p>
 	{#if showBox}
 		<textarea readonly rows="8" class="brutal-field mt-4" bind:this={boxEl} value={copyText}
 		></textarea>
