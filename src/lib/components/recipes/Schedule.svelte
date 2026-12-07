@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { S, toast } from '$lib/recipes/store.svelte';
+	import { S, toast, parseIso, sundayOf } from '$lib/recipes/store.svelte';
 	import { t } from '$lib/i18n.svelte';
 	import { tTitle } from '$lib/recipes/localize';
 	import {
@@ -22,7 +22,8 @@
 		nextChef,
 		slotName,
 		weekOf,
-		MAX_WEEKS
+		MAX_WEEKS,
+		todayWeek
 	} from '$lib/recipes/plan';
 	import type { PlanItem } from '$lib/recipes/types';
 	import CookIcon from './CookIcon.svelte';
@@ -39,8 +40,9 @@
 		) % STRONG.length;
 	const title = (id: string) => tTitle(items.find((x) => x.r.id === id)?.r);
 	const overIds = $derived(Object.keys(lay.over));
-	// The week on screen (0 = the week that starts on "Week of"). Not saved.
-	let week = $state(0);
+	// The week on screen (0 = the week that starts on "Week of"). Not saved. Null until someone
+	// pages, so it follows today's week even after saved state loads.
+	let week = $state<number | null>(null);
 	let editChefs = $state(false);
 	const lastUsed = $derived(
 		Math.max(
@@ -52,8 +54,8 @@
 		)
 	);
 	// One empty week past the last used one, so things can be moved forward.
-	const maxWeek = $derived(Math.min(MAX_WEEKS - 1, lastUsed + 1));
-	const shownWeek = $derived(Math.min(week, maxWeek));
+	const maxWeek = $derived(Math.min(MAX_WEEKS - 1, Math.max(lastUsed + 1, todayWeek())));
+	const shownWeek = $derived(Math.min(week ?? Math.max(0, todayWeek()), maxWeek));
 	const base = $derived(shownWeek * 7);
 	const fmt = (d: Date) => d.toLocaleDateString(dateLoc(), { month: 'short', day: 'numeric' });
 	const rangeText = $derived(`${fmt(dayDate(base))} – ${fmt(dayDate(base + 6))}`);
@@ -280,7 +282,19 @@
 	<div class="mt-5 flex flex-wrap items-end gap-x-6 gap-y-3">
 		<label class="flex flex-col gap-1 font-mono text-xs font-bold tracking-wide uppercase">
 			{t('Week of')}
-			<input type="date" class="brutal-field" bind:value={S.weekStart} />
+			<input
+				type="date"
+				class="brutal-field"
+				bind:value={
+					() => S.weekStart,
+					(v) => {
+						// Any picked day starts the calendar on that week's Sunday, so weekdays line up.
+						const d = parseIso(v);
+						if (d) S.weekStart = sundayOf(d);
+						week = null;
+					}
+				}
+			/>
 		</label>
 		<div class="flex flex-col gap-0.5 pb-0.5">
 			<div class="flex flex-wrap items-center gap-x-3 gap-y-1">

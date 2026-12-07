@@ -1,5 +1,5 @@
 // Meal-plan helpers and actions. They read and write the shared state S.
-import { S, byId, toast } from './store.svelte';
+import { S, byId, toast, thisSunday, weeksBetween } from './store.svelte';
 import { COOK_ICONS } from './cookIcons';
 import { lineText, fmtQty, WEEK_MEALS, comboId, swapRecipe } from './engine';
 import { L, t } from '$lib/i18n.svelte';
@@ -305,3 +305,6 @@ export function dayDate(i: number): Date {
 	const [y, m, d] = S.weekStart.split('-').map(Number);
 	return new Date(y, m - 1, d + i);
 }
+
+/** The week (0 = the "Week of" week) that holds today, or -1 if today is before it. */
+export const todayWeek = () => weeksBetween(S.weekStart, thisSunday());

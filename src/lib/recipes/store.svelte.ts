@@ -4,6 +4,8 @@ import { browser } from '$app/environment';
 import { RECIPES } from './data';
 import { makeCombo } from './engine';
 import { COOK_ICONS } from './cookIcons';
+// Kept in sync with plan.ts MAX_WEEKS (plan.ts imports this file, so it can't be imported here).
+const MAX_WEEKS = 8;
 import type { Cook, Recipe } from './types';
 
 const KEY = 'timotei-recipes-v1';
@@ -12,11 +14,19 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
 export const isoDate = (d: Date) =>
 	`${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 
-function comingSunday() {
-	const d = new Date();
-	d.setDate(d.getDate() + ((7 - d.getDay()) % 7));
-	return isoDate(d);
+/** The Sunday on or before a date (local time; the calendar's columns run Sun..Sat). */
+export function sundayOf(d: Date) {
+	return isoDate(new Date(d.getFullYear(), d.getMonth(), d.getDate() - d.getDay()));
 }
+/** Parse 'YYYY-MM-DD' as a local date (never `new Date(iso)`, which reads it as UTC midnight). */
+export function parseIso(iso: string): Date | null {
+	const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso ?? '');
+	return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+}
+export const thisSunday = () => sundayOf(new Date());
+/** Whole weeks from one Sunday to another (rounded, so a DST change doesn't skew it). */
+export const weeksBetween = (fromIso: string, toIso: string) =>
+	Math.round(((parseIso(toIso)?.getTime() ?? 0) - (parseIso(fromIso)?.getTime() ?? 0)) / 6048e5);
 
 function fresh() {
 	return {
@@ -47,7 +57,7 @@ function fresh() {
 			occasion: 'everyday' as 'everyday' | 'special',
 			have: [] as string[]
 		},
-		weekStart: comingSunday(),
+		weekStart: thisSunday(),
 		cooks: [
 			{ id: 'e', name: 'Elyse', icon: 'shark' },
 			{ id: 'g', name: 'Gabe', icon: 'jellyfish' }
@@ -106,6 +116,14 @@ export function hydrate() {
 			const first = Object.values(saved.sched ?? {})[0] as Record<string, unknown> | undefined;
 			if (first && !('slot' in first)) saved.sched = {};
 			saved.filters = { ...fresh().filters, ...saved.filters };
+			// The calendar's first column is always a Sunday. Older saves could hold any date (or next
+			// Sunday), which put dates under the wrong weekday. With nothing scheduled, or a plan too old
+			// to reach today, start from this week.
+			const start = parseIso(saved.weekStart);
+			saved.weekStart = start ? sundayOf(start) : thisSunday();
+			const behind = weeksBetween(saved.weekStart, thisSunday());
+			if (!Object.keys(saved.sched ?? {}).length || behind >= MAX_WEEKS)
+				saved.weekStart = thisSunday();
 			Object.assign(S, saved);
 		}
 	} catch {
