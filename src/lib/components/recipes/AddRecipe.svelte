@@ -43,8 +43,12 @@
 	let trap = $state(''); // hidden field: real people leave it empty
 	let status = $state<'idle' | 'sending' | 'done' | 'error'>('idle');
 
+	// Both times are required: the planner needs them, and total time includes the hands-on time.
+	const timesOk = $derived(!!f.active && !!f.total && f.active > 0 && f.total >= f.active);
+	const basicsOk = $derived(!!(f.title.trim() && f.by.trim()) && timesOk);
 	const ready = $derived(
-		f.title.trim() &&
+		timesOk &&
+			f.title.trim() &&
 			f.by.trim() &&
 			f.ing.some((i) => i.name.trim()) &&
 			f.steps.some((x) => x.trim())
@@ -149,13 +153,26 @@
 					</label>
 					<label class={label}>
 						{t('Hands-on minutes')}
-						<input type="number" min="1" class="brutal-field w-28" bind:value={f.active} />
+						<input type="number" min="1" class="brutal-field w-28" bind:value={f.active} required />
 					</label>
 					<label class={label}>
-						{t('Total minutes')}
-						<input type="number" min="1" class="brutal-field w-28" bind:value={f.total} />
+						{t('Total minutes, including cooking')}
+						<input
+							type="number"
+							min={f.active || 1}
+							class="brutal-field w-28"
+							bind:value={f.total}
+							required
+						/>
 					</label>
 				</div>
+				<p class="-mt-2 text-sm text-ink/70">
+					{f.active && f.total && f.total < f.active
+						? t('Total time should be at least the hands-on time.')
+						: t(
+								'Hands-on is time spent chopping and stirring; total is from start to table, including oven, simmering and resting.'
+							)}
+				</p>
 				<div class="flex flex-wrap gap-6">
 					<label class="flex items-center gap-2 text-sm">
 						<input type="checkbox" class="brutal-check" bind:checked={f.freezer} />
@@ -330,7 +347,7 @@
 					<button
 						type="button"
 						class="brutal-btn ml-auto md:hidden"
-						disabled={step === 0 && !(f.title.trim() && f.by.trim())}
+						disabled={step === 0 && !basicsOk}
 						onclick={() => go(step + 1)}
 					>
 						{t('Next →')}

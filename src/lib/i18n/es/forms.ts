@@ -68,6 +68,11 @@ export const forms: Record<string, string> = {
 	Servings: 'Porciones',
 	'Hands-on minutes': 'Minutos de trabajo activo',
 	'Total minutes': 'Minutos totales',
+	'Total minutes, including cooking': 'Minutos totales, con la cocción',
+	'Total time should be at least the hands-on time.':
+		'El tiempo total debe ser al menos el tiempo de trabajo activo.',
+	'Hands-on is time spent chopping and stirring; total is from start to table, including oven, simmering and resting.':
+		'El trabajo activo es el tiempo que pasas picando y revolviendo; el total va de empezar a servir, con horno, hervor a fuego lento y reposo.',
 	'Freezer-friendly': 'Se congela bien',
 	Equipment: 'Equipo',
 	'Add equipment': 'Agregar equipo',
