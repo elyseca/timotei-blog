@@ -101,11 +101,16 @@ export const part3: Record<string, RecipeEs> = {
 		title: 'Quinoa',
 		ing: [{ name: 'quinoa' }, { name: 'agua' }],
 		steps: [
-			'Enjuaga la quinoa.',
-			'Cocínala con el agua, tapada, por 15 minutos.',
-			'Déjala reposar 5 minutos y luego esponja con un tenedor.'
+			'Enjuaga bien la quinoa en un colador de malla fina.',
+			'Pon la quinoa y el agua en la Instant Pot y revuelve.',
+			'Cierra la tapa y cocina a presión en High durante 1 minuto.',
+			'Deja que la presión se libere de forma natural durante 10-15 minutos, hasta que baje la válvula flotante.',
+			'Abre la tapa y esponja la quinoa con un tenedor.'
 		],
-		notes: []
+		notes: [
+			'También funciona en una Instant Pot de 3 cuartos de galón.',
+			'Apaga la olla en vez de dejarla en Keep Warm mientras se libera la presión, para que la quinoa se pegue menos.'
+		]
 	},
 	'pearled-couscous': {
 		title: 'Cuscús perlado',

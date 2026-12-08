@@ -1002,25 +1002,30 @@ export const RECIPES: Recipe[] = [
 	},
 	{
 		id: 'quinoa',
-		mins: { active: 5, total: 25 },
+		mins: { active: 5, total: 30 },
 		title: 'Quinoa',
 		section: 'Carbs',
 		kind: 'Carb',
 		weekly: true,
 		meal: ['everyday'],
-		servings: 3,
-		equip: ['Stovetop'],
+		servings: 4,
+		equip: ['Instant Pot'],
 		freezer: false,
 		veg: true,
 		by: 'Elyse',
 		blurb: '',
-		ing: [i(1, 'cup', 'quinoa', 'dry'), i(2, 'cup', 'water', 'other')],
+		ing: [i(1, 'cup', 'quinoa', 'dry'), i(1.5, 'cup', 'water', 'other')],
 		steps: [
-			'Rinse the quinoa.',
-			'Cook with the water, covered, for 15 minutes.',
-			'Rest 5 minutes, then fluff.'
+			'Rinse the quinoa well in a fine-mesh strainer.',
+			'Put the quinoa and water in the Instant Pot and stir.',
+			'Close the lid and pressure cook on High for 1 minute.',
+			'Let the pressure release naturally for 10-15 minutes, until the float valve drops.',
+			'Open the lid and fluff the quinoa with a fork.'
 		],
-		notes: []
+		notes: [
+			'A 3-quart Instant Pot works too.',
+			'Turn the pot off instead of leaving it on Keep Warm while the pressure releases, so the quinoa sticks less.'
+		]
 	},
 	{
 		id: 'pearled-couscous',
