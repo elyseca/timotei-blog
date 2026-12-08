@@ -212,5 +212,67 @@ export const part5: Record<string, RecipeEs> = {
 			'Cocina a fuego alto todo el tiempo, revolviendo de vez en cuando y, al final, revolviendo constantemente.',
 			'Escucha cuándo los ejotes se quedan sin líquido mientras revuelves constantemente. Empezarán a tronar como Rice Krispies. Entonces están listos.'
 		]
+	},
+	'buttermilk-pancakes': {
+		title: 'Panqueques de suero de leche',
+		blurb: 'Panqueques esponjosos de suero de leche con claras batidas incorporadas.',
+		story:
+			'Receta de la versión original de 1931 de "The Joy of Cooking" de Irma S. Rombauer. Rinde 4 porciones, unos 4 panqueques cada una.',
+		ing: [
+			{ name: 'harina de trigo' },
+			{ name: 'azúcar blanca' },
+			{ name: 'bicarbonato de sodio' },
+			{ name: 'polvo para hornear' },
+			{ name: 'sal' },
+			{ name: 'suero de leche entero y fermentado' },
+			{ name: 'huevo', note: 'yemas y claras separadas' },
+			{ name: 'vainilla' },
+			{ name: 'mantequilla derretida' },
+			{ name: 'aceite neutro', note: 'para el sartén' },
+			{ name: 'arándanos o chispas de chocolate', note: 'opcional' }
+		],
+		steps: [
+			'Combina la harina, el bicarbonato y el polvo para hornear en un tazón, y el azúcar, la sal, las yemas, la vainilla, el suero de leche y la mantequilla derretida en otro. Incorpora la mantequilla derretida al final y poco a poco para no cocinar los huevos.',
+			'Vierte de 1/2 a 3/4 de la mezcla húmeda en la mezcla seca y mezcla hasta que no queden grumos; luego agrega el resto de la mezcla húmeda, mezcla y deja reposar 10 minutos.',
+			'Mezcla los arándanos o las chispas de chocolate, si los usas.',
+			'En otro tazón, bate las claras hasta que formen picos firmes (es más fácil con batidora eléctrica o de pie, pero se puede hacer a mano).',
+			'Agrega las claras a la masa y envuélvelas (NO MEZCLES NI BATAS) con una espátula de goma. Así se conservan más burbujas de las claras y los panqueques quedan más esponjosos.',
+			'Vierte la masa con un cucharón sobre un sartén precalentado y ligeramente engrasado, a fuego bajo o medio-bajo. Cocina hasta que la parte de arriba pase de brillante a mate y la de abajo esté dorada, subiendo o bajando el fuego según haga falta; luego voltea los panqueques hasta que se cocine el otro lado. Agrega aceite cuando haga falta.'
+		]
+	},
+	'soup-that-kills-gabe': {
+		title: 'Sopa que mata a Gabe (crema de calabaza y ajo)',
+		blurb:
+			'Calabaza, zanahoria y una cabeza entera de ajo asados, licuados en una sopa cremosa con hierbas.',
+		story: 'Una sopa que me llegó en un sueño. Tiene suficiente ajo para matar a Gabe.',
+		ing: [
+			{ name: 'cabeza de ajo entera' },
+			{ name: 'calabaza dulce', note: 'una variedad como Zucca Delica' },
+			{ name: 'zanahoria mediana' },
+			{ name: 'tallo de hinojo' },
+			{ name: 'rama de menta', note: '1-2 ramas' },
+			{ name: 'hoja de salvia' },
+			{ name: 'ramita de tomillo' },
+			{ name: 'sal' },
+			{ name: 'pimienta negra' },
+			{ name: 'nuez moscada' },
+			{ name: 'canela' },
+			{ name: 'aceite de oliva' },
+			{ name: 'caldo', note: '3-4 tazas' },
+			{ name: 'queso parmesano o pecorino rallado' }
+		],
+		steps: [
+			'Precalienta el horno a 450 °F.',
+			'Quita la piel exterior de papel del ajo, pero deja la cabeza entera. Corta la parte de arriba del ajo, cúbrelo con aceite de oliva y envuélvelo en papel aluminio. Hornea 45 minutos.',
+			'Corta la cáscara dura de la calabaza y quita las semillas y las fibras. Pela las zanahorias. Corta las hojas del hinojo. Corta las verduras en trozos muy grandes pero manejables, cúbrelas con aceite de oliva y colócalas en un molde de pyrex o en una charola con papel de hornear. Hornea 45 minutos, o hasta que un tenedor atraviese las zanahorias y la calabaza sin resistencia.',
+			'Deja enfriar el ajo y las verduras. Exprime el ajo para sacarlo de su piel y ponlo en la licuadora con las verduras y el caldo. Agrega a la licuadora el aceite sobrante del ajo y las verduras. Licúa hasta que quede completamente liso.',
+			'Vierte la crema en una olla grande y cocina a fuego medio-bajo hasta que hierva a fuego lento. Agrega el queso, la nuez moscada y la canela. Cocina solo hasta que la crema tenga el espesor que te guste.',
+			'Agrega la salvia, la menta y el tomillo. Sigue cocinando a fuego lento y revolviendo 3 minutos, luego apaga el fuego. Retira las hierbas ya usadas. Sazona con sal y pimienta al gusto.'
+		],
+		notes: [
+			'La cabeza de ajo se puede sustituir por 2-3 chalotes. Quizá así la sopa no mate a Gabe.',
+			'El parmesano rallado de bolsa no se derrite en la crema porque está cubierto de almidón y dejará la sopa grumosa.',
+			'Si usas hierbas secas en lugar de frescas, agrégalas cuando la sopa empiece a hervir a fuego lento, no al final de la cocción.'
+		]
 	}
 };

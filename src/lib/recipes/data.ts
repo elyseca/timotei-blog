@@ -1889,6 +1889,89 @@ export const RECIPES: Recipe[] = [
 			'Listen for the beans to boil dry while stirring constantly. They will start to pop like Rice Krispies. Then they are done.'
 		],
 		notes: []
+	},
+	{
+		id: 'buttermilk-pancakes',
+		mins: { active: 25, total: 35 },
+		title: 'Buttermilk Pancakes',
+		section: 'Breakfast',
+		kind: 'Breakfast',
+		meal: ['breakfast'],
+		servings: 4,
+		equip: ['Stovetop', 'Skillet'],
+		freezer: false,
+		veg: true,
+		by: 'Santi',
+		story:
+			'Recipe from the original 1931 version of "The Joy of Cooking" by Irma S. Rombauer. Serves 4, about 4 pancakes each.',
+		blurb: 'Fluffy buttermilk pancakes with folded-in whipped egg whites.',
+		ing: [
+			i(1.5, 'cup', 'all purpose flour', 'dry'),
+			i(3, 'tbsp', 'white sugar', 'dry'),
+			i(1, 'tsp', 'baking soda', 'spice'),
+			i(0.5, 'tsp', 'baking powder', 'spice'),
+			i(1, 'tsp', 'salt', 'spice'),
+			i(1.5, 'cup', 'full fat, cultured buttermilk', 'dairy'),
+			i(2, '', 'egg', 'dairy', 'yolks and whites separated'),
+			i(1, 'tsp', 'vanilla', 'spice'),
+			i(3, 'tbsp', 'melted butter', 'dairy'),
+			i(null, '', 'neutral oil', 'oil', 'for the skillet'),
+			i(null, '', 'blueberries or chocolate chips', 'other', 'optional')
+		],
+		steps: [
+			'Combine all-purpose flour, baking soda, and baking powder in one bowl and sugar, salt, egg yolks, vanilla extract, buttermilk, and melted butter in another. Slowly mix in the melted butter last to avoid cooking the eggs.',
+			'Pour 1/2-3/4 of the wet mixture into the dry mixture and mix until no lumps remain, then pour the rest of the wet mixture in, mix, and allow to rest for 10 minutes.',
+			'Mix in your optional blueberries or chocolate chips.',
+			'In a separate bowl, whisk your egg whites until they come to stiff peaks (easier with an electric whisk or stand mixer but can be done by hand).',
+			"Add your egg whites to your pancake batter and fold (NOT MIX OR WHISK) the egg whites into the batter with a rubber spatula. This way, more of the egg white bubbles are left intact and you'll be left with fluffier pancakes.",
+			'Ladle your pancake batter onto a preheated and lightly oiled skillet on low to medium-low heat. Cook until the top of your pancakes turn from glossy to matte and the bottoms are golden brown, raising or lowering the temperature as needed, then flip your pancakes until the other side is cooked. Apply oil as needed.'
+		],
+		notes: []
+	},
+	{
+		id: 'soup-that-kills-gabe',
+		mins: { active: 20, total: 70 },
+		title: 'Soup That Kills Gabe (Cream of Pumpkin and Garlic Soup)',
+		section: 'Easy Weekly Meals',
+		kind: 'Main',
+		weekly: true,
+		meal: ['everyday'],
+		servings: 6,
+		equip: ['Oven', 'Blender', 'Stovetop'],
+		freezer: false,
+		veg: true,
+		by: 'Santi',
+		story: 'A soup that came to me in a dream. It has enough garlic to kill Gabe.',
+		blurb: 'Roasted pumpkin, carrot and a whole head of garlic, blended into a creamy herb soup.',
+		ing: [
+			i(1, '', 'whole head of garlic', 'produce'),
+			i(1, '', 'sweet pumpkin', 'produce', 'a variety such as Zucca Delica'),
+			i(2, '', 'medium carrot', 'produce'),
+			i(2, '', 'fennel stalk', 'produce'),
+			i(1, '', 'branch of mint', 'produce', '1-2 branches'),
+			i(4, '', 'sage leaf', 'produce'),
+			i(2, '', 'sprig of thyme', 'produce'),
+			SALT,
+			PEPPER,
+			i(0.5, 'tsp', 'nutmeg', 'spice'),
+			i(0.125, 'tsp', 'cinnamon', 'spice'),
+			i(null, '', 'olive oil', 'oil'),
+			i(3, 'cup', 'broth', 'pantry', '3-4 cups'),
+			i(70, 'g', 'grated parmesan or pecorino cheese', 'dairy')
+		],
+		steps: [
+			'Preheat oven to 450°F.',
+			'Peel the outer papery skin off the garlic, but leave the garlic whole. Chop the tops off the garlic, cover in olive oil, and wrap in aluminum foil. Bake for 45 minutes.',
+			'Chop the hard outer skin off your pumpkin and remove pumpkin guts. Peel your carrots. Chop the fronds off your fennel. Chop your vegetables into very large but more manageable pieces, cover them in olive oil, and place in a pyrex dish or an oven tray lined with parchment paper. Bake for 45 minutes, or until a fork can pierce your carrots and pumpkin with no resistance.',
+			'Allow your garlic and vegetables to cool down. Squeeze your garlic out of its skin and place it and your vegetables into a blender with your broth. Pour any spare oil from your garlic and vegetables into the blender. Blend until completely smooth.',
+			"Pour your cream into a large pot and cook on medium-low heat until you've reached a simmer. Add cheese, nutmeg, and cinnamon. Cook only until the cream reaches a thickness you're happy with.",
+			'Add sage, mint, and thyme. Continue to simmer and stir for 3 minutes, then kill the heat. Remove your now-used herbs. Salt and pepper to taste.'
+		],
+		notes: [
+			'The head of garlic can potentially be replaced with 2-3 shallots. This might make the soup not kill Gabe.',
+			"Pre-grated parmesan will not melt into your cream because it's covered in starch and will leave your soup lumpy.",
+			"If you're using dried instead of fresh herbs, add them in when your soup starts to simmer instead of at the end of your cooking time."
+		]
 	}
 ];
 
