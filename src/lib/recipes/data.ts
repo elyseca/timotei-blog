@@ -1972,6 +1972,47 @@ export const RECIPES: Recipe[] = [
 			"Pre-grated parmesan will not melt into your cream because it's covered in starch and will leave your soup lumpy.",
 			"If you're using dried instead of fresh herbs, add them in when your soup starts to simmer instead of at the end of your cooking time."
 		]
+	},
+	{
+		id: 'weeknight-red-borscht',
+		mins: { active: 20, total: 30 },
+		title: 'Weeknight Red Borscht',
+		section: 'Easy Weekly Meals',
+		kind: 'Main',
+		weekly: true,
+		meal: ['everyday'],
+		servings: 4,
+		equip: ['Stovetop'],
+		freezer: true,
+		veg: true,
+		by: 'Ragav',
+		story:
+			"I adore Polish food. It is cooked from the heart, the epitome of comfort. The cooking can be refreshingly simple, but the symphony of sour and savory flavors reach the heights of complexity. My hometown had deep Polish roots, so along with pączki, pierogi, and the subtle notes of a well-made borscht will always hold a special place in my heart. The color of this simple borscht is stunning, and if you pair it with a few sautéed frozen pierogi, you'll have a warm, hearty dinner. Since I'm Indian, I add chili powder to give it some spice.",
+		blurb: 'Bright red beet and cabbage soup with a little heat, topped with a dollop of yogurt.',
+		ing: [
+			i(0.25, '', 'celery stalk', 'produce', 'diced'),
+			i(2, '', 'carrot', 'produce', 'full size, diced'),
+			i(2, '', 'red beet', 'produce', 'peeled and grated'),
+			i(2, 'tbsp', 'tomato paste', 'pantry'),
+			i(1, 'cup', 'red cabbage', 'produce'),
+			i(1, 'can (14.5 oz)', 'broth', 'pantry', 'any kind; bone broth if you want some protein'),
+			i(3, 'tsp', 'Kashmiri chili powder', 'spice', 'optional'),
+			i(1.5, 'tsp', 'whole allspice', 'spice', 'optional'),
+			i(0.5, '', 'white onion', 'produce', 'diced'),
+			i(4, 'tbsp', 'Greek yogurt or sour cream', 'dairy', 'for serving'),
+			i(2, 'tbsp', 'olive oil', 'oil'),
+			i(0.5, 'cup', 'sauerkraut', 'pantry', 'optional'),
+			i(2, '', 'bay leaf', 'spice', 'optional')
+		],
+		steps: [
+			"Dice the onion, carrot, and celery. Peel the beets and grate them on a box grater's larger side.",
+			'Heat a saucepan and add the olive oil and allspice. When the spice has bloomed, add the tomato paste and fry until the oil separates. Add the onion, carrots, and celery and sauté until the onions and celery are translucent. Add the chili powder and grated beet and cook on medium heat until the ingredients have fully come together.',
+			'While the beet mixture cooks, add the broth to a large pot with the bay leaves and bring to a soft boil.',
+			'Add the cabbage and sauerkraut to the broth and let boil for 2 minutes.',
+			'Add the beet mixture and simmer for 10 minutes.',
+			'Serve with a heaping dollop of Greek yogurt or sour cream in the middle.'
+		],
+		notes: []
 	}
 ];
 

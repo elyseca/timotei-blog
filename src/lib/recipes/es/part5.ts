@@ -274,5 +274,34 @@ export const part5: Record<string, RecipeEs> = {
 			'El parmesano rallado de bolsa no se derrite en la crema porque está cubierto de almidón y dejará la sopa grumosa.',
 			'Si usas hierbas secas en lugar de frescas, agrégalas cuando la sopa empiece a hervir a fuego lento, no al final de la cocción.'
 		]
+	},
+	'weeknight-red-borscht': {
+		title: 'Borscht rojo entre semana',
+		blurb: 'Sopa roja de betabel y col con un toque picante, con una cucharada de yogur encima.',
+		story:
+			'Adoro la comida polaca. Se cocina con el corazón, es el colmo del consuelo. Cocinarla puede ser refrescantemente sencillo, pero la sinfonía de sabores ácidos y salados alcanza alturas de complejidad. Mi pueblo tenía raíces polacas profundas, así que, junto con los pączki y los pierogi, las notas sutiles de un buen borscht siempre tendrán un lugar especial en mi corazón. El color de este borscht sencillo es impresionante, y si lo acompañas con unos pierogi congelados salteados, tendrás una cena caliente y abundante. Como soy de la India, le pongo chile en polvo para darle un toque picante.',
+		ing: [
+			{ name: 'tallo de apio', note: 'picado' },
+			{ name: 'zanahoria', note: 'grande, picada' },
+			{ name: 'betabel', note: 'pelado y rallado' },
+			{ name: 'pasta de tomate' },
+			{ name: 'col morada' },
+			{ name: 'caldo', note: 'de cualquier tipo; caldo de huesos si quieres algo de proteína' },
+			{ name: 'chile Kashmiri en polvo', note: 'opcional' },
+			{ name: 'pimienta gorda entera', note: 'opcional' },
+			{ name: 'cebolla blanca', note: 'picada' },
+			{ name: 'yogur griego o crema agria', note: 'para servir' },
+			{ name: 'aceite de oliva' },
+			{ name: 'chucrut', note: 'opcional' },
+			{ name: 'hoja de laurel', note: 'opcional' }
+		],
+		steps: [
+			'Pica la cebolla, la zanahoria y el apio. Pela los betabeles y rállalos por el lado grueso del rallador.',
+			'Calienta una cacerola y agrega el aceite de oliva y la pimienta gorda. Cuando la especia suelte su aroma, agrega la pasta de tomate y fríela hasta que el aceite se separe. Agrega la cebolla, las zanahorias y el apio y saltea hasta que la cebolla y el apio estén translúcidos. Agrega el chile en polvo y el betabel rallado y cocina a fuego medio hasta que todo se integre.',
+			'Mientras se cocina la mezcla de betabel, pon el caldo en una olla grande con las hojas de laurel y llévalo a un hervor suave.',
+			'Agrega la col y el chucrut al caldo y deja hervir 2 minutos.',
+			'Agrega la mezcla de betabel y cocina a fuego lento 10 minutos.',
+			'Sirve con una buena cucharada de yogur griego o crema agria en el centro.'
+		]
 	}
 };
